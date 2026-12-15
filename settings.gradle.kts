@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Shundebo
+// SPDX-License-Identifier: Apache-2.0
+
 pluginManagement {
     repositories {
         maven { url = uri("https://mirrors.cloud.tencent.com/nexus/repository/gradle-plugins/") }

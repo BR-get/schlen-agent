@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Shundebo
+// SPDX-License-Identifier: Apache-2.0
+
 package top.schlen.terminal.agent
 
 enum class PromptRole { SYSTEM, DEVELOPER, ASSISTANT, USER, TOOL }

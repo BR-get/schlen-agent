@@ -1,0 +1,12 @@
+version = 1
+SPDX-PackageName = "schlen-agent"
+SPDX-PackageVersion = "0.1.0"
+SPDX-PackageSupplier = "Shundebo"
+SPDX-PackageDownloadLocation = "https://github.com/BR-get/schlen-agent"
+SPDX-PackageDescribes = "schlen-agent"
+
+[[annotations]]
+path = ["**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Shundebo"
+SPDX-License-Identifier = "Apache-2.0"
