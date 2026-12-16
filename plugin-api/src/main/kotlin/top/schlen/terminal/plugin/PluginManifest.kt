@@ -19,6 +19,16 @@ data class PluginManagementSpec(
     val isPublic: Boolean = false,
 )
 
+data class PluginProviderSpec(
+    val id: String,
+    val displayName: String,
+    val baseUrl: String,
+    val envVar: String,
+    val defaultModel: String,
+    val models: List<String> = emptyList(),
+    val apiKeyRef: String? = null,
+)
+
 data class PluginManifest(
     val schemaVersion: Int,
     val id: String,
@@ -32,6 +42,7 @@ data class PluginManifest(
     val runtime: PluginRuntimeSpec? = null,
     val management: PluginManagementSpec? = null,
     val promptHookProfile: String? = null,
+    val provider: PluginProviderSpec? = null,
 )
 
 data class InstalledPlugin(

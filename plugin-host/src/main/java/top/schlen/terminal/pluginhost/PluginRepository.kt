@@ -10,6 +10,7 @@ import top.schlen.terminal.plugin.InstalledPlugin
 import top.schlen.terminal.plugin.PluginCapability
 import top.schlen.terminal.plugin.PluginManagementSpec
 import top.schlen.terminal.plugin.PluginManifest
+import top.schlen.terminal.plugin.PluginProviderSpec
 import top.schlen.terminal.plugin.PluginRuntimeSpec
 import java.io.File
 
@@ -79,6 +80,7 @@ class PluginRepository(private val context: Context) {
         val capabilities = parseCapabilities(root.optJSONArray("capabilities"))
         val runtime = root.optJSONObject("runtime")?.let { parseRuntime(it) }
         val management = root.optJSONObject("management")?.let { parseManagement(it) }
+        val provider = root.optJSONObject("provider")?.let { parseProvider(it) }
         return PluginManifest(
             schemaVersion = schemaVersion,
             id = id,
@@ -92,6 +94,27 @@ class PluginRepository(private val context: Context) {
             runtime = runtime,
             management = management,
             promptHookProfile = root.optJSONObject("promptHook")?.optString("defaultProfile")?.takeIf { it.isNotBlank() },
+            provider = provider,
+        )
+    }
+
+    private fun parseProvider(obj: JSONObject): PluginProviderSpec? {
+        val id = obj.optString("id").trim()
+        val baseUrl = obj.optString("baseUrl").trim()
+        val envVar = obj.optString("envVar").trim()
+        val defaultModel = obj.optString("defaultModel").trim()
+        if (id.isEmpty() || baseUrl.isEmpty() || envVar.isEmpty() || defaultModel.isEmpty()) return null
+        val models = mutableListOf<String>()
+        obj.optJSONArray("models")?.let { arr -> for (i in 0 until arr.length()) models += arr.optString(i) }
+        if (models.isEmpty()) models += defaultModel
+        return PluginProviderSpec(
+            id = id,
+            displayName = obj.optString("displayName", id),
+            baseUrl = baseUrl,
+            envVar = envVar,
+            defaultModel = defaultModel,
+            models = models,
+            apiKeyRef = obj.optString("apiKeyRef").takeIf { it.isNotBlank() },
         )
     }
 
