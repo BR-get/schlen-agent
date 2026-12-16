@@ -17,6 +17,7 @@ data class ShizukuEnvironment(
     val serverRunning: Boolean = false,
     val uid: Int? = null,
     val userServiceSupported: Boolean = false,
+    val apiVersion: Int? = null,
 )
 
 data class ShizukuBridgeSettings(
