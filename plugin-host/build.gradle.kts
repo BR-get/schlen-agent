@@ -15,6 +15,6 @@ android {
 }
 
 dependencies {
-    implementation(project(":plugin-api"))
+    api(project(":plugin-api"))
     testImplementation(libs.junit)
 }
